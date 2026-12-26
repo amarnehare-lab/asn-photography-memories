@@ -5,7 +5,11 @@ export function Enquiry(){
  const [link,setLink]=useState("");
  function send(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.currentTarget)) as Record<string,string>;
+ const formData = new FormData(e.currentTarget);
+const d: Record<string, string> = {};
+formData.forEach((value, key) => {
+  d[key] = String(value);
+});
   fetch("/api/enquiries",{method:"POST",body:JSON.stringify(d)}).catch(()=>{});
   setLink(waLink(`Enquiry from ${d.name}\nPhone: ${d.phone}\nDate: ${d.date}\nVenue: ${d.venue}\n${d.message}`));
  }
