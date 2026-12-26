@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Jost:wght@300;400&display=swap');
+html{scroll-behavior:smooth}
+body{background:#fbfaf8;color:#1d1715;font-family:Jost,sans-serif;font-weight:300}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

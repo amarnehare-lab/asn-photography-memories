@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASN Photography Memories | Wedding Event Details</title>
+<style>
+:root{--gold:#c9a45c;--ink:#171717;--muted:#777;--line:#e7e2d8;--cream:#faf9f6}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:#111;color:#fff;padding:20px 5vw;display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.brand{font-family:Georgia,serif;font-size:20px;letter-spacing:1px}.tag{font-size:11px;color:#d9c49b;letter-spacing:2px;text-transform:uppercase}
+main{max-width:900px;margin:32px auto;padding:0 16px 50px}.intro{text-align:center;margin-bottom:25px}
+.kicker{color:#9b7838;letter-spacing:3px;font-size:11px;font-weight:bold}
+h1{font:36px Georgia,serif;margin:8px 0} .intro p{color:#666;margin:6px auto;max-width:650px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px;margin:18px 0;box-shadow:0 8px 28px #00000008}
+h2{font:24px Georgia,serif;margin:0 0 18px} .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-size:12px;font-weight:bold;color:#555;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:12px;font:15px Arial;background:#fff;color:#222}
+textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
+.event{border:1px solid #e8dfcf;border-radius:12px;padding:17px;margin:14px 0;background:#fdfcf9}
+.event-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.event-head strong{font:19px Georgia,serif}.remove{border:0;background:none;color:#a33;padding:6px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#111}.secondary{background:#eee;color:#222}
+.note{font-size:12px;color:#777;margin-top:12px}
+footer{text-align:center;background:#111;color:#ddd;padding:22px;font-size:12px}
+.success{display:none;background:#eef8ef;border:1px solid #b8d8bb;padding:14px;border-radius:9px;margin-top:15px;color:#245b2b}
+@media(max-width:620px){header{padding:14px 17px}.logo{width:48px;height:48px}.brand{font-size:16px}main{margin:22px auto;padding:0 12px 35px}h1{font-size:29px}.card{padding:17px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.actions button{width:100%}}
+@media print{body{background:#fff}.actions,.remove,.add-event,footer{display:none!important}.card{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}input,textarea,select{border:0;border-bottom:1px solid #bbb;border-radius:0;padding:7px 2px}}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo.png" onerror="this.remove()" alt="ASN logo">
+  <div><div class="brand">ASN PHOTOGRAPHY MEMORIES</div><div class="tag">Capturing Your Precious Moments · Nagpur</div></div>
+</header>
+<main>
+  <div class="intro">
+    <div class="kicker">CLIENT WEDDING DETAILS</div>
+    <h1>Wedding Event Details Form</h1>
+    <p>Please share the bride and groom details and add every wedding function with its date, timing and venue.</p>
+  </div>
+  <form id="weddingForm">
+    <section class="card">
+      <h2>Bride &amp; Groom Details</h2>
+      <div class="grid">
+        <div><label>Bride Name *</label><input name="bride" required placeholder="Bride full name"></div>
+        <div><label>Bride Mobile Number *</label><input name="bridePhone" required type="tel" placeholder="Mobile number"></div>
+        <div><label>Bride Email ID</label><input name="brideEmail" type="email" placeholder="Email address"></div>
+        <div><label>Groom Name *</label><input name="groom" required placeholder="Groom full name"></div>
+        <div><label>Groom Mobile Number *</label><input name="groomPhone" required type="tel" placeholder="Mobile number"></div>
+        <div><label>Groom Email ID</label><input name="groomEmail" type="email" placeholder="Email address"></div>
+        <div><label>Bride Birth Date</label><input name="brideDob" type="date"></div>
+<div><label>Groom Birth Date</label><input name="groomDob" type="date"></div>
+<div class="full"><label>Client Home Address</label><textarea name="clientAddress"></textarea></div>
+<div class="full"><label>Client Location (Google Maps link)</label><input name="clientMap" id="clientMap" type="url" placeholder="Paste Google Maps link"><button type="button" class="secondary" id="locate" style="margin-top:8px">Use my current location</button></div>
+<div class="full"><label>Family Contact Person / Phone</label><input name="familyContact" placeholder="Name and contact number"></div>
+        <div><label>Wedding Date *</label><input name="weddingDate" required type="date"></div>
+        <div><label>Main Wedding Venue</label><input name="mainVenue" placeholder="Venue name"></div>
+        <div class="full"><label>Main Venue Full Address</label><textarea name="mainAddress" placeholder="Full address, landmark and city"></textarea></div>
+        <div class="full"><label>Additional Instructions</label><textarea name="instructions" placeholder="Any important details for our team"></textarea></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Complete Event Schedule</h2>
+      <p class="note">Add Mehendi, Haldi, Sangeet, Wedding, Reception and any other functions. Add as many events as needed.</p>
+      <div id="events"></div><div class="actions" id="quick"></div>
+      <button type="button" class="secondary add-event" id="addEvent">+ Add Another Event</button>
+    </section>
+    <section class="card">
+      <h2>Review &amp; Save</h2>
+      <p class="note">This preview works in your browser. Use “Save / Print PDF” to save a copy. “Submit to Studio” works on the live website.</p>
+      <label style="display:flex;gap:8px;align-items:start"><input type="checkbox" name="consent" required style="width:auto"> ASN may save these details and send us birthday and anniversary wishes on WhatsApp. We can reply STOP at any time.</label>
+      <div class="actions">
+        <button class="primary" type="submit">Submit to Studio</button>
+        <button class="secondary" type="button" onclick="window.print()">Save / Print PDF</button>
+        <button class="secondary" type="button" id="whatsapp">Send Details on WhatsApp</button>
+      </div>
+      <div class="success" id="success"></div>
+    </section>
+  </form>
+</main>
+<footer>ASN Photography Memories · Nagpur · +91 90496 63755</footer>
+<script>
+const events=document.getElementById('events');
+let count=0;
+function addEvent(){
+ count++;
+ const n=count, el=document.createElement('div'); el.className='event';
+ el.innerHTML=`<div class="event-head"><strong>Event ${n}</strong><button type="button" class="remove" aria-label="Remove event">Remove</button></div>
+ <div class="grid">
+ <div><label>Event Name *</label><input name="eventName${n}" required list="types" placeholder="Select or type"></div>
+ <div><label>Event Date *</label><input name="eventDate${n}" required type="date"></div>
+ <div><label>Start Time</label><input name="start${n}" type="time"></div>
+ <div><label>End Time</label><input name="end${n}" type="time"></div>
+ <div class="full"><label>Venue / Location</label><input name="venue${n}" placeholder="Venue name and address"></div>
+ <div class="full"><label>Location (Google Maps link)</label><input name="map${n}" type="url" placeholder="Paste Google Maps link"></div>
+ <div class="full"><label>Special Instructions</label><textarea name="special${n}" placeholder="Dress code, schedule notes, contact person, etc."></textarea></div>
+ </div>`;
+ el.querySelector('.remove').addEventListener('click',()=>el.remove());
+ events.appendChild(el);
+}
+document.getElementById('addEvent').addEventListener('click',addEvent);
+addEvent();
+document.getElementById('weddingForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const box=document.getElementById('success'); box.style.display='block'; box.textContent='Sending…';
+ try{const r=await fetch('/api/event-details',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+  if(!r.ok) throw 0; box.textContent='Thank you. Your details have reached the studio.';
+ }catch{box.textContent='Could not submit. Please use “Send Details on WhatsApp”.';}
+});
+['Haldi','Mehendi','Sangeet','Wedding','Reception','Engagement','Pre-wedding'].forEach(name=>{
+ const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent='+ '+name;
+ b.onclick=()=>{let i=[...events.querySelectorAll('input[name^=eventName]')].find(x=>!x.value);if(!i){addEvent();i=events.lastElementChild.querySelector('input')}i.value=name};
+ document.getElementById('quick').appendChild(b);
+});
+document.body.insertAdjacentHTML('beforeend','<datalist id="types"><option>Haldi</option><option>Mehendi</option><option>Sangeet</option><option>Wedding</option><option>Reception</option></datalist>');
+document.getElementById('locate').onclick=()=>navigator.geolocation?.getCurrentPosition(p=>{document.getElementById('clientMap').value=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`},()=>alert('Location not available. Please paste a Maps link.'));
+document.getElementById('whatsapp').addEventListener('click',()=>{
+ const form=document.getElementById('weddingForm');
+ if(!form.reportValidity()) return;
+ const data=new FormData(form); let lines=['ASN Photography Memories – Wedding Event Details'];
+ for(const [k,v] of data.entries()) if(v) lines.push(k.replace(/[0-9]/g,'')+': '+v);
+ window.open('https://wa.me/919049663755?text='+encodeURIComponent(lines.join('\n')),'_blank');
+});
+</script>
+</body>
+</html>
